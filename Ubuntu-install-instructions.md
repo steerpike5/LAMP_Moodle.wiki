@@ -3,6 +3,8 @@
 #Ubuntu server 20.04 or 22.04 with sudo access by ssh
 # Security using this script is too low for production. You must take several more steps including a secure https connection and  database before accepting student submissions.
 
+read -p "Enter the web address (without the http:// prefix, example: 127.0.0.1 or moodle123.com): " WEBSITE_ADDRESS
+
 #Step 2 Install all required components. Explanation 2
 sudo apt-get update && sudo apt upgrade -y
 sudo apt-get install -y apache2 php libapache2-mod-php php-mysql graphviz aspell git clamav php-pspell php-curl php-gd php-intl php-mysql ghostscript php-xml php-xmlrpc php-ldap php-zip php-soap php-mbstring unzip mariadb-server mariadb-client
@@ -23,7 +25,6 @@ sudo git checkout -t origin/$MoodleVersion
 git config pull.ff only
 
 # Step 4  Create a Moodle Virtual Host File Explanation 4
-read -p "Enter the web address (without the http:// prefix, example: 127.0.0.1): " WEBSITE_ADDRESS
 # Create a new moodle.conf file
 cat << EOF | sudo tee /etc/apache2/sites-available/moodle.conf
 <VirtualHost *:80>
